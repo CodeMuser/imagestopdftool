@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 echo ========================================================
-echo   Image to PDF Studio - Local Launcher (Windows)
+echo   Image to PDF Studio v1.1 - Local Launcher (Windows)
 echo ========================================================
 
 :: Detect Python

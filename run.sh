@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 echo "========================================================"
-echo "  Image to PDF Studio - Local Launcher (macOS / Linux)"
+echo "  Image to PDF Studio v1.1 - Local Launcher"
 echo "========================================================"
 
 if command -v python3 >/dev/null 2>&1; then

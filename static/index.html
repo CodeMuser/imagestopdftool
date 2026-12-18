@@ -8,7 +8,7 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-alt: #f9fafb;
+      --surface-alt: #f8fafc;
       --border: #dde2ea;
       --border-strong: #c4cdd9;
       --text: #161e2e;
@@ -20,6 +20,8 @@
       --danger-soft: #fef2f2;
       --success: #15803d;
       --success-soft: #f0fdf4;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
       --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
       --radius: 12px;
@@ -65,8 +67,8 @@
       display: grid;
       place-items: center;
       font-weight: 700;
-      font-size: 15px;
-      letter-spacing: -0.5px;
+      font-size: 14px;
+      letter-spacing: -0.4px;
       flex-shrink: 0;
     }
 
@@ -101,20 +103,18 @@
 
     main {
       flex: 1;
-      max-width: 1380px;
+      max-width: 1420px;
       width: 100%;
       margin: 0 auto;
       padding: 20px 24px 36px;
       display: grid;
-      grid-template-columns: 1fr 320px;
+      grid-template-columns: 1fr 330px;
       gap: 20px;
       align-items: start;
     }
 
-    @media (max-width: 960px) {
-      main {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 980px) {
+      main { grid-template-columns: 1fr; }
     }
 
     .panel {
@@ -132,7 +132,7 @@
       padding: 28px 20px;
       text-align: center;
       cursor: pointer;
-      transition: border-color 0.18s, background 0.18s, transform 0.12s;
+      transition: border-color 0.18s, background 0.18s;
       margin-bottom: 18px;
     }
 
@@ -143,7 +143,7 @@
     }
 
     .dropzone.compact {
-      padding: 16px 20px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -152,7 +152,7 @@
     }
 
     .dropzone-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
       margin: 0 0 4px;
     }
@@ -222,14 +222,26 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
-      padding: 12px 16px;
-      font-size: 14.5px;
-      width: 100%;
+      padding: 11px 16px;
+      font-size: 14px;
     }
 
     .btn-primary:hover:not(:disabled) {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
+    }
+
+    .btn-full { width: 100%; }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: #dbeafe;
+      border-color: #93c5fd;
     }
 
     .btn-danger {
@@ -243,6 +255,17 @@
       border-color: #fca5a5;
     }
 
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #166534;
+      border-color: #166534;
+    }
+
     /* Image Grid */
     .grid-wrap {
       padding: 16px;
@@ -254,11 +277,12 @@
       padding: 56px 20px;
       color: var(--muted);
       font-size: 14px;
+      line-height: 1.6;
     }
 
     .image-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
       gap: 14px;
     }
 
@@ -279,15 +303,8 @@
       box-shadow: var(--shadow-md);
     }
 
-    .card:active {
-      cursor: grabbing;
-    }
-
-    .card.dragging {
-      opacity: 0.42;
-      transform: scale(0.97);
-    }
-
+    .card:active { cursor: grabbing; }
+    .card.dragging { opacity: 0.42; transform: scale(0.97); }
     .card.drop-target {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
@@ -297,11 +314,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       padding: 7px 9px;
       background: var(--surface-alt);
       border-bottom: 1px solid var(--border);
       font-size: 12px;
       font-weight: 700;
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .page-pill {
@@ -312,6 +336,16 @@
       font-size: 11px;
     }
 
+    .edited-pill {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
     .drag-handle {
       color: var(--muted);
       font-size: 13px;
@@ -319,7 +353,7 @@
     }
 
     .thumb-box {
-      height: 165px;
+      height: 175px;
       background: repeating-conic-gradient(#f1f5f9 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;
       display: flex;
       align-items: center;
@@ -337,8 +371,27 @@
       transition: transform 0.2s ease;
       pointer-events: none;
       border-radius: 3px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
     }
+
+    .thumb-hover-tip {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.15s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .thumb-box:hover .thumb-hover-tip { opacity: 1; }
 
     .card-meta {
       padding: 8px 10px 6px;
@@ -360,6 +413,25 @@
       display: flex;
       justify-content: space-between;
       gap: 6px;
+    }
+
+    .card-edit-row {
+      padding: 4px 8px 0;
+    }
+
+    .edit-align-btn {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 12px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .edit-align-btn:hover:not(:disabled) {
+      background: #dbeafe;
+      border-color: #93c5fd;
     }
 
     .card-actions {
@@ -395,9 +467,7 @@
       font-weight: 700;
     }
 
-    .field {
-      margin-bottom: 14px;
-    }
+    .field { margin-bottom: 14px; }
 
     .field label {
       display: block;
@@ -429,13 +499,13 @@
       font-size: 11.5px;
       color: var(--muted);
       margin-top: 4px;
-      line-height: 1.35;
+      line-height: 1.38;
     }
 
     .divider {
       height: 1px;
       background: var(--border);
-      margin: 16px 0;
+      margin: 15px 0;
     }
 
     .status-box {
@@ -451,59 +521,271 @@
     .status-box.info { background: var(--accent-soft); color: #1e40af; border: 1px solid #bfdbfe; }
     .status-box.success { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
     .status-box.error { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+    .status-box.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #fde68a; }
 
-    /* Modal Preview */
-    .modal-backdrop {
+    /* ============================================================
+       ALIGN, PERSPECTIVE & CROP EDITOR MODAL
+       ============================================================ */
+    .editor-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 100;
-      padding: 24px;
+      padding: 16px;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .editor-backdrop.open { display: flex; }
 
-    .modal-content {
+    .editor-shell {
       background: var(--surface);
-      border-radius: 12px;
-      max-width: 90vw;
-      max-height: 90vh;
+      border-radius: 14px;
+      width: min(1240px, 96vw);
+      height: min(860px, 94vh);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
     }
 
-    .modal-header {
-      padding: 12px 16px;
+    .editor-header {
+      padding: 12px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      font-weight: 600;
-      font-size: 14px;
+      gap: 12px;
+      background: var(--surface-alt);
+      flex-shrink: 0;
     }
 
-    .modal-body {
-      padding: 16px;
-      overflow: auto;
+    .editor-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .editor-title-wrap h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .editor-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .editor-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 315px;
+    }
+
+    @media (max-width: 860px) {
+      .editor-body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+      }
+    }
+
+    .editor-stage {
+      background: #0f172a;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0f172a;
-      min-width: 320px;
-      min-height: 240px;
+      overflow: hidden;
+      min-height: 280px;
+      user-select: none;
     }
 
-    .modal-body img {
-      max-width: 82vw;
-      max-height: 75vh;
+    #editorCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: #0f172a;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      gap: 10px;
+    }
+
+    .preview-overlay.show { display: flex; }
+
+    .preview-overlay img {
+      max-width: 100%;
+      max-height: calc(100% - 42px);
       object-fit: contain;
-      transition: transform 0.2s ease;
+      background: #fff;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      border-radius: 4px;
+    }
+
+    .preview-banner {
+      background: rgba(21, 128, 61, 0.92);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.82);
+      color: #e2e8f0;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      pointer-events: none;
+      white-space: nowrap;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .editor-controls {
+      border-left: 1px solid var(--border);
+      padding: 14px 16px;
+      overflow-y: auto;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ctrl-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    .segmented button {
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 7px 6px;
+      font-size: 12px;
+      border-radius: 6px;
+      color: var(--muted);
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .angle-readout {
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .nudge-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .nudge-row button {
+      padding: 5px 2px;
+      font-size: 11.5px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .editor-msg {
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: none;
+      line-height: 1.35;
+    }
+
+    .editor-msg.show { display: block; }
+    .editor-msg.info { background: var(--accent-soft); color: #1e40af; border: 1px solid #bfdbfe; }
+    .editor-msg.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #fde68a; }
+    .editor-msg.error { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+    .editor-msg.success { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
+
+    .editor-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .spinner {
@@ -526,8 +808,8 @@
     <div class="brand">
       <div class="brand-icon">PDF</div>
       <div>
-        <h1>Image to PDF Studio</h1>
-        <p>Local desktop converter &mdash; arrange image order and export as-is (offline, no OCR)</p>
+        <h1>Image to PDF Studio <span style="font-size:12px;font-weight:600;color:var(--accent);">v1.1</span></h1>
+        <p>Local desktop converter &mdash; align book corners, straighten tilt, crop &amp; arrange PDF pages (offline, no OCR)</p>
       </div>
     </div>
     <div class="header-actions">
@@ -541,7 +823,7 @@
       <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Add images">
         <div>
           <p class="dropzone-title">Drop images here or click to browse</p>
-          <p class="dropzone-sub">Supports JPG, PNG, WEBP, BMP, TIFF, GIF &bull; Drag cards below to set PDF page order</p>
+          <p class="dropzone-sub">Supports JPG, PNG, WEBP, BMP, TIFF, GIF &bull; Click any image to align corners, tilt, or crop</p>
         </div>
         <button type="button" id="browseBtn" style="margin-top: 10px;">+ Add Images</button>
         <input
@@ -556,21 +838,22 @@
       <div class="panel">
         <div class="toolbar">
           <div class="toolbar-left">
-            <strong>Page Order</strong>
-            <span>&bull; Drag thumbnails or use &larr; / &rarr; buttons</span>
+            <strong>Pages &amp; Alignment</strong>
+            <span>&bull; Drag cards to reorder, click <b>Align / Crop</b> to make book pages squarish</span>
           </div>
           <div class="toolbar-buttons">
             <button type="button" id="sortAscBtn" disabled title="Sort alphabetically A to Z">Sort A&rarr;Z</button>
             <button type="button" id="sortDescBtn" disabled title="Sort alphabetically Z to A">Sort Z&rarr;A</button>
             <button type="button" id="reverseBtn" disabled title="Reverse current order">Reverse</button>
             <button type="button" id="rotateAllBtn" disabled title="Rotate all images 90 degrees clockwise">Rotate All &#8635;</button>
+            <button type="button" id="resetEditsBtn" disabled title="Remove crop/tilt/perspective edits from all pages">Reset Edits</button>
           </div>
         </div>
 
         <div class="grid-wrap">
           <div class="empty-state" id="emptyState">
             No images added yet.<br />
-            Select or drag-and-drop multiple images above to arrange their page sequence.
+            Drop or select your book photos above. Then click <b>Align / Crop</b> on any page to straighten angled edges, fix perspective into a clean rectangle, and reorder pages before exporting to PDF.
           </div>
           <div class="image-grid" id="imageGrid"></div>
         </div>
@@ -582,19 +865,20 @@
 
       <div class="field">
         <label for="filenameInput">Output Filename</label>
-        <input type="text" id="filenameInput" value="images_combined.pdf" placeholder="my_document.pdf" />
+        <input type="text" id="filenameInput" value="images_combined.pdf" placeholder="my_book.pdf" />
       </div>
 
       <div class="field">
         <label for="pageSizeSelect">Page Size</label>
         <select id="pageSizeSelect">
-          <option value="original" selected>Original (Fit page to image)</option>
+          <option value="uniform" selected>Uniform Width (Best for Book Pages)</option>
           <option value="a4">A4 (210 &times; 297 mm)</option>
+          <option value="original">Original (Fit page to image)</option>
           <option value="letter">US Letter (8.5 &times; 11 in)</option>
           <option value="legal">US Legal (8.5 &times; 14 in)</option>
         </select>
-        <div class="field-hint">
-          "Original" keeps every image at its natural aspect ratio without cropping or borders.
+        <div class="field-hint" id="pageSizeHint">
+          Aligns every page to the exact same width (210 mm) while keeping each cropped page's natural height.
         </div>
       </div>
 
@@ -611,8 +895,8 @@
         <label for="marginSelect">Page Margins</label>
         <select id="marginSelect">
           <option value="none" selected>None (Edge-to-edge)</option>
-          <option value="small">Small</option>
-          <option value="medium">Medium</option>
+          <option value="small">Small (10 mm)</option>
+          <option value="medium">Medium (20 mm)</option>
         </select>
       </div>
 
@@ -627,7 +911,7 @@
 
       <div class="divider"></div>
 
-      <button type="button" id="convertBtn" class="btn-primary" disabled>
+      <button type="button" id="convertBtn" class="btn-primary btn-full" disabled>
         Convert to PDF
       </button>
 
@@ -635,28 +919,191 @@
     </aside>
   </main>
 
-  <!-- Image Preview Modal -->
-  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true">
-    <div class="modal-content">
-      <div class="modal-header">
-        <span id="modalTitle">Preview</span>
-        <button type="button" id="closeModalBtn">Close</button>
+  <!-- ============================================================
+       ALIGN, PERSPECTIVE & CROP EDITOR MODAL
+       ============================================================ -->
+  <div class="editor-backdrop" id="editorModal" role="dialog" aria-modal="true">
+    <div class="editor-shell">
+      <div class="editor-header">
+        <div class="editor-title-wrap">
+          <span class="page-pill" id="editorPageBadge">Page 1 / 1</span>
+          <h3 id="editorFilename">image.jpg</h3>
+        </div>
+        <div class="editor-nav">
+          <button type="button" id="editorPrevBtn">&larr; Prev Page</button>
+          <button type="button" id="editorNextBtn">Next Page &rarr;</button>
+          <button type="button" id="editorCloseX" title="Close without saving current page">&times;</button>
+        </div>
       </div>
-      <div class="modal-body">
-        <img id="modalImg" src="" alt="Preview" />
+
+      <div class="editor-body">
+        <div class="editor-stage" id="editorStage">
+          <canvas id="editorCanvas"></canvas>
+          <div class="stage-hint" id="stageHint">
+            Drag the 4 corners onto the book page corners (or drag side bars) &bull; Loupe zooms automatically
+          </div>
+          <div class="preview-overlay" id="previewOverlay">
+            <div class="preview-banner">
+              <span id="previewBannerText">Flattened squarish preview</span>
+              <button type="button" id="backToAdjustBtn" style="padding:3px 10px;font-size:12px;">Back to Adjust</button>
+            </div>
+            <img id="previewResultImg" src="" alt="Flattened preview" />
+          </div>
+        </div>
+
+        <div class="editor-controls">
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Alignment / Crop Mode</span></div>
+            <div class="segmented">
+              <button type="button" id="modePerspectiveBtn" class="active" title="Drag 4 independent corners to make skewed book pages squarish">
+                4-Corner (Squarish)
+              </button>
+              <button type="button" id="modeRectBtn" title="Standard rectangular crop box">
+                Rectangle Crop
+              </button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>Angular Shift (Straighten)</span>
+              <span class="angle-readout" id="angleReadout">0.0&deg;</span>
+            </div>
+            <input type="range" id="angleSlider" min="-45" max="45" step="0.1" value="0" />
+            <div class="nudge-row">
+              <button type="button" class="angle-nudge" data-delta="-2">-2&deg;</button>
+              <button type="button" class="angle-nudge" data-delta="-0.5">-0.5&deg;</button>
+              <button type="button" id="angleZeroBtn">0&deg;</button>
+              <button type="button" class="angle-nudge" data-delta="0.5">+0.5&deg;</button>
+              <button type="button" class="angle-nudge" data-delta="2">+2&deg;</button>
+            </div>
+            <div class="two-col" style="margin-top:2px;">
+              <button type="button" id="rotLeft90Btn">&#8634; Rotate 90&deg; L</button>
+              <button type="button" id="rotRight90Btn">&#8635; Rotate 90&deg; R</button>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span>Show Alignment Grid</span>
+            <input type="checkbox" id="gridToggle" checked />
+          </label>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Quick Tools</span></div>
+            <button type="button" id="autoDetectBtn" class="btn-soft">
+              Auto-Detect Page Edges
+            </button>
+            <button type="button" id="previewWarpedBtn" class="btn-soft">
+              Preview Squarish Result
+            </button>
+            <div class="two-col">
+              <button type="button" id="resetPageBtn">Reset Page</button>
+              <button type="button" id="applyAllBtn" title="Apply this angle and crop/corner box to all pages">Apply to All</button>
+            </div>
+          </div>
+
+          <div class="editor-msg" id="editorMsg"></div>
+
+          <div style="margin-top:auto;font-size:11.5px;color:var(--muted);line-height:1.45;">
+            <b>Tip for book photos:</b> Use <b>4-Corner (Squarish)</b> to place TL, TR, BR, BL right on the four corners of the page. This trims the background and straightens angled sides in one step.
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-footer">
+        <span style="font-size:12px;color:var(--muted);" id="editorFooterInfo">
+          Edits are non-destructive &mdash; original image files are untouched.
+        </span>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="editorCancelBtn">Cancel</button>
+          <button type="button" id="editorSaveBtn" class="btn-primary" style="padding:8px 18px;">
+            Save &amp; Apply
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
+    // =========================================================================
+    // STATE & HELPERS
+    // =========================================================================
+    const DEFAULT_QUAD = () => [[0, 0], [1, 0], [1, 1], [0, 1]];
+    const DEFAULT_CROP = () => ({ x: 0, y: 0, w: 1, h: 1 });
+
     const state = {
-      items: [], // { id, file, url, name, size, width, height, rotate }
+      items: [],
       draggedId: null,
       converting: false,
     };
 
     let nextId = 1;
 
+    function cloneQuad(q) {
+      if (!Array.isArray(q) || q.length !== 4) return DEFAULT_QUAD();
+      return q.map((p) => [Number(p[0]), Number(p[1])]);
+    }
+
+    function cloneCrop(c) {
+      if (!c || typeof c !== "object") return DEFAULT_CROP();
+      return { x: Number(c.x), y: Number(c.y), w: Number(c.w), h: Number(c.h) };
+    }
+
+    function clamp(v, lo, hi) {
+      return Math.max(lo, Math.min(hi, v));
+    }
+
+    function isFullQuad(q, tol = 0.003) {
+      const def = DEFAULT_QUAD();
+      if (!Array.isArray(q) || q.length !== 4) return true;
+      return q.every((p, i) => Math.abs(p[0] - def[i][0]) <= tol && Math.abs(p[1] - def[i][1]) <= tol);
+    }
+
+    function isFullCrop(c, tol = 0.003) {
+      if (!c) return true;
+      return c.x <= tol && c.y <= tol && c.w >= 1 - tol && c.h >= 1 - tol;
+    }
+
+    function isConvexQuad(pts) {
+      if (!pts || pts.length !== 4) return false;
+      const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+      let sign = null;
+      for (let i = 0; i < 4; i++) {
+        const c = cross(pts[i], pts[(i + 1) % 4], pts[(i + 2) % 4]);
+        if (Math.abs(c) < 1e-6) return false;
+        const s = c > 0;
+        if (sign === null) sign = s;
+        else if (sign !== s) return false;
+      }
+      return true;
+    }
+
+    function isItemEdited(item) {
+      if (Math.abs(item.angle || 0) >= 0.05) return true;
+      if (item.crop_mode === "perspective" && !isFullQuad(item.quad)) return true;
+      if (item.crop_mode === "rect" && !isFullCrop(item.crop)) return true;
+      return false;
+    }
+
+    function itemEditPayload(item) {
+      return {
+        rotate: item.rotate || 0,
+        angle: Number((item.angle || 0).toFixed(2)),
+        crop_mode: item.crop_mode || "none",
+        quad: item.crop_mode === "perspective" ? item.quad : null,
+        crop: item.crop_mode === "rect" ? item.crop : null,
+      };
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    // =========================================================================
+    // MAIN UI ELEMENTS
+    // =========================================================================
     const dropzone = document.getElementById("dropzone");
     const browseBtn = document.getElementById("browseBtn");
     const fileInput = document.getElementById("fileInput");
@@ -668,26 +1115,17 @@
     const sortDescBtn = document.getElementById("sortDescBtn");
     const reverseBtn = document.getElementById("reverseBtn");
     const rotateAllBtn = document.getElementById("rotateAllBtn");
+    const resetEditsBtn = document.getElementById("resetEditsBtn");
     const convertBtn = document.getElementById("convertBtn");
     const statusBox = document.getElementById("statusBox");
 
     const filenameInput = document.getElementById("filenameInput");
     const pageSizeSelect = document.getElementById("pageSizeSelect");
+    const pageSizeHint = document.getElementById("pageSizeHint");
     const orientationField = document.getElementById("orientationField");
     const orientationSelect = document.getElementById("orientationSelect");
     const marginSelect = document.getElementById("marginSelect");
     const qualitySelect = document.getElementById("qualitySelect");
-
-    const previewModal = document.getElementById("previewModal");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalImg = document.getElementById("modalImg");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-
-    function formatBytes(bytes) {
-      if (bytes < 1024) return bytes + " B";
-      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
-    }
 
     function setStatus(type, msg) {
       if (!msg) {
@@ -699,11 +1137,11 @@
       statusBox.textContent = msg;
     }
 
-    function readImageDimensions(url) {
-      return new Promise((resolve) => {
+    function loadImageElement(url) {
+      return new Promise((resolve, reject) => {
         const img = new Image();
-        img.onload = () => resolve({ width: img.naturalWidth, height: img.naturalHeight });
-        img.onerror = () => resolve({ width: 0, height: 0 });
+        img.onload = () => resolve(img);
+        img.onerror = (e) => reject(e);
         img.src = url;
       });
     }
@@ -722,31 +1160,59 @@
       setStatus("", "");
       for (const file of files) {
         const url = URL.createObjectURL(file);
-        const dims = await readImageDimensions(url);
+        let width = 0, height = 0;
+        try {
+          const img = await loadImageElement(url);
+          width = img.naturalWidth;
+          height = img.naturalHeight;
+        } catch (_) {}
         state.items.push({
           id: String(nextId++),
           file,
           url,
+          previewUrl: null,
           name: file.name,
           size: file.size,
-          width: dims.width,
-          height: dims.height,
+          width,
+          height,
           rotate: 0,
+          angle: 0,
+          crop_mode: "none",
+          quad: DEFAULT_QUAD(),
+          crop: DEFAULT_CROP(),
         });
       }
 
-      // Suggest output filename based on first image if still default
-      if (
-        state.items.length > 0 &&
-        filenameInput.value.trim() === "images_combined.pdf"
-      ) {
+      if (state.items.length === 1 && filenameInput.value.trim() === "images_combined.pdf") {
         const base = state.items[0].name.replace(/\.[^.]+$/, "");
-        if (state.items.length === 1 && base) {
-          filenameInput.value = `${base}.pdf`;
-        }
+        if (base) filenameInput.value = `${base}.pdf`;
       }
 
       render();
+    }
+
+    async function refreshItemThumbnail(item) {
+      if (!isItemEdited(item)) {
+        if (item.previewUrl) {
+          URL.revokeObjectURL(item.previewUrl);
+          item.previewUrl = null;
+        }
+        render();
+        return;
+      }
+
+      try {
+        const fd = new FormData();
+        fd.append("file", item.file, item.name);
+        fd.append("edits", JSON.stringify(itemEditPayload(item)));
+        fd.append("max_dim", "480");
+        const res = await fetch("/api/preview", { method: "POST", body: fd });
+        if (!res.ok) return;
+        const blob = await res.blob();
+        if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+        item.previewUrl = URL.createObjectURL(blob);
+        render();
+      } catch (_) {}
     }
 
     function moveItem(index, delta) {
@@ -767,36 +1233,46 @@
       render();
     }
 
-    function rotateItem(id) {
-      const item = state.items.find((x) => x.id === id);
-      if (!item) return;
+    function rotateItem90(item) {
       item.rotate = (item.rotate + 90) % 360;
-      render();
+      // If page was cropped without fine tilt, keep crop/quad aligned with the 90° clockwise turn
+      if (Math.abs(item.angle || 0) < 0.05) {
+        if (item.crop_mode === "perspective" && !isFullQuad(item.quad)) {
+          const rotPts = item.quad.map(([x, y]) => [1 - y, x]);
+          // Old BL becomes new TL, old TL -> new TR, old TR -> new BR, old BR -> new BL
+          item.quad = [rotPts[3], rotPts[0], rotPts[1], rotPts[2]];
+        } else if (item.crop_mode === "rect" && !isFullCrop(item.crop)) {
+          const c = item.crop;
+          item.crop = {
+            x: clamp(1 - (c.y + c.h), 0, 1),
+            y: clamp(c.x, 0, 1),
+            w: clamp(c.h, 0.04, 1),
+            h: clamp(c.w, 0.04, 1),
+          };
+        }
+      }
+      if (isItemEdited(item)) {
+        refreshItemThumbnail(item);
+      } else {
+        render();
+      }
     }
 
     function removeItem(id) {
       const idx = state.items.findIndex((x) => x.id === id);
       if (idx === -1) return;
       URL.revokeObjectURL(state.items[idx].url);
+      if (state.items[idx].previewUrl) URL.revokeObjectURL(state.items[idx].previewUrl);
       state.items.splice(idx, 1);
       render();
     }
 
-    function openPreview(item, pageNum) {
-      modalTitle.textContent = `Page ${pageNum} — ${item.name} (${item.width}×${item.height})`;
-      modalImg.src = item.url;
-      modalImg.style.transform = `rotate(${item.rotate}deg)`;
-      previewModal.classList.add("open");
-    }
-
-    function closePreview() {
-      previewModal.classList.remove("open");
-      modalImg.src = "";
-    }
-
     function render() {
       const count = state.items.length;
-      countBadge.textContent = `${count} ${count === 1 ? "image" : "images"}`;
+      const editedCount = state.items.filter(isItemEdited).length;
+      countBadge.textContent = editedCount > 0
+        ? `${count} ${count === 1 ? "image" : "images"} (${editedCount} aligned)`
+        : `${count} ${count === 1 ? "image" : "images"}`;
 
       const hasItems = count > 0;
       emptyState.style.display = hasItems ? "none" : "block";
@@ -808,11 +1284,13 @@
       sortDescBtn.disabled = count < 2 || state.converting;
       reverseBtn.disabled = count < 2 || state.converting;
       rotateAllBtn.disabled = !hasItems || state.converting;
+      resetEditsBtn.disabled = editedCount === 0 || state.converting;
       convertBtn.disabled = !hasItems || state.converting;
 
       imageGrid.innerHTML = "";
 
       state.items.forEach((item, index) => {
+        const edited = isItemEdited(item);
         const card = document.createElement("div");
         card.className = "card";
         card.draggable = true;
@@ -828,9 +1306,7 @@
         card.addEventListener("dragend", () => {
           state.draggedId = null;
           card.classList.remove("dragging");
-          document
-            .querySelectorAll(".card.drop-target")
-            .forEach((el) => el.classList.remove("drop-target"));
+          document.querySelectorAll(".card.drop-target").forEach((el) => el.classList.remove("drop-target"));
         });
 
         card.addEventListener("dragover", (e) => {
@@ -840,9 +1316,7 @@
           }
         });
 
-        card.addEventListener("dragleave", () => {
-          card.classList.remove("drop-target");
-        });
+        card.addEventListener("dragleave", () => card.classList.remove("drop-target"));
 
         card.addEventListener("drop", (e) => {
           e.preventDefault();
@@ -852,22 +1326,41 @@
         });
 
         const dimText = item.width && item.height ? `${item.width}×${item.height}` : "Image";
-        const rotLabel = item.rotate ? ` • ${item.rotate}°` : "";
+        const tags = [];
+        if (item.rotate) tags.push(`${item.rotate}°`);
+        if (Math.abs(item.angle) >= 0.05) tags.push(`${item.angle > 0 ? "+" : ""}${item.angle.toFixed(1)}°`);
+        const extraLabel = tags.length ? ` • ${tags.join(" ")}` : "";
+
+        const imgSrc = item.previewUrl || item.url;
+        const imgStyle = item.previewUrl ? "" : `transform: rotate(${item.rotate}deg);`;
+
+        const pillLabel = item.crop_mode === "perspective" && !isFullQuad(item.quad)
+          ? "Squarish"
+          : item.crop_mode === "rect" && !isFullCrop(item.crop)
+            ? "Cropped"
+            : "Tilted";
 
         card.innerHTML = `
           <div class="card-top">
-            <span class="page-pill">Page ${index + 1}</span>
+            <div class="card-badges">
+              <span class="page-pill">Page ${index + 1}</span>
+              ${edited ? `<span class="edited-pill">${pillLabel}</span>` : ""}
+            </div>
             <span class="drag-handle" title="Drag to reorder">&#8942;&#8942;</span>
           </div>
-          <div class="thumb-box" title="Click to preview">
-            <img src="${item.url}" alt="${item.name.replace(/"/g, "&quot;")}" style="transform: rotate(${item.rotate}deg);" />
+          <div class="thumb-box" title="Click to align corners, straighten tilt, or crop">
+            <img src="${imgSrc}" alt="${item.name.replace(/"/g, "&quot;")}" style="${imgStyle}" />
+            <span class="thumb-hover-tip">Align / Crop</span>
           </div>
           <div class="card-meta">
             <div class="card-name" title="${item.name.replace(/"/g, "&quot;")}">${item.name}</div>
             <div class="card-info">
-              <span>${dimText}${rotLabel}</span>
+              <span>${dimText}${extraLabel}</span>
               <span>${formatBytes(item.size)}</span>
             </div>
+          </div>
+          <div class="card-edit-row">
+            <button type="button" class="edit-align-btn">Align / Crop</button>
           </div>
           <div class="card-actions">
             <button type="button" class="icon-btn prev-btn" title="Move earlier" ${index === 0 ? "disabled" : ""}>&larr;</button>
@@ -877,7 +1370,11 @@
           </div>
         `;
 
-        card.querySelector(".thumb-box").addEventListener("click", () => openPreview(item, index + 1));
+        card.querySelector(".thumb-box").addEventListener("click", () => openEditor(index));
+        card.querySelector(".edit-align-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          openEditor(index);
+        });
         card.querySelector(".prev-btn").addEventListener("click", (e) => {
           e.stopPropagation();
           moveItem(index, -1);
@@ -888,7 +1385,7 @@
         });
         card.querySelector(".rot-btn").addEventListener("click", (e) => {
           e.stopPropagation();
-          rotateItem(item.id);
+          rotateItem90(item);
         });
         card.querySelector(".del-btn").addEventListener("click", (e) => {
           e.stopPropagation();
@@ -899,7 +1396,9 @@
       });
     }
 
-    // Dropzone & File input events
+    // =========================================================================
+    // MAIN TOOLBAR & FILE EVENTS
+    // =========================================================================
     dropzone.addEventListener("click", (e) => {
       if (e.target !== browseBtn) fileInput.click();
     });
@@ -932,9 +1431,11 @@
       }
     });
 
-    // Toolbar actions
     clearAllBtn.addEventListener("click", () => {
-      state.items.forEach((it) => URL.revokeObjectURL(it.url));
+      state.items.forEach((it) => {
+        URL.revokeObjectURL(it.url);
+        if (it.previewUrl) URL.revokeObjectURL(it.previewUrl);
+      });
       state.items = [];
       filenameInput.value = "images_combined.pdf";
       setStatus("", "");
@@ -945,44 +1446,970 @@
       state.items.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
       render();
     });
-
     sortDescBtn.addEventListener("click", () => {
       state.items.sort((a, b) => b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: "base" }));
       render();
     });
-
     reverseBtn.addEventListener("click", () => {
       state.items.reverse();
       render();
     });
-
     rotateAllBtn.addEventListener("click", () => {
+      state.items.forEach((it) => rotateItem90(it));
+    });
+    resetEditsBtn.addEventListener("click", () => {
       state.items.forEach((it) => {
-        it.rotate = (it.rotate + 90) % 360;
+        it.angle = 0;
+        it.crop_mode = "none";
+        it.quad = DEFAULT_QUAD();
+        it.crop = DEFAULT_CROP();
+        if (it.previewUrl) {
+          URL.revokeObjectURL(it.previewUrl);
+          it.previewUrl = null;
+        }
       });
       render();
     });
 
+    const PAGE_SIZE_HINTS = {
+      uniform: "Aligns every page to the exact same width (210 mm) while keeping each cropped page's natural height.",
+      a4: "Places each page cleanly centered on standard A4 paper (210 × 297 mm).",
+      original: "Keeps every image at its exact pixel aspect ratio with no paper framing.",
+      letter: "Places each page centered on US Letter paper (8.5 × 11 in).",
+      legal: "Places each page centered on US Legal paper (8.5 × 14 in).",
+    };
+
     pageSizeSelect.addEventListener("change", () => {
-      orientationField.style.display = pageSizeSelect.value === "original" ? "none" : "block";
+      const v = pageSizeSelect.value;
+      pageSizeHint.textContent = PAGE_SIZE_HINTS[v] || "";
+      orientationField.style.display = (v === "original" || v === "uniform") ? "none" : "block";
     });
 
-    closeModalBtn.addEventListener("click", closePreview);
-    previewModal.addEventListener("click", (e) => {
-      if (e.target === previewModal) closePreview();
+    // =========================================================================
+    // INTERACTIVE ALIGN, PERSPECTIVE & CROP EDITOR
+    // =========================================================================
+    const editorModal = document.getElementById("editorModal");
+    const editorStage = document.getElementById("editorStage");
+    const editorCanvas = document.getElementById("editorCanvas");
+    const ectx = editorCanvas.getContext("2d");
+    const editorPageBadge = document.getElementById("editorPageBadge");
+    const editorFilename = document.getElementById("editorFilename");
+    const editorPrevBtn = document.getElementById("editorPrevBtn");
+    const editorNextBtn = document.getElementById("editorNextBtn");
+    const editorCloseX = document.getElementById("editorCloseX");
+    const editorCancelBtn = document.getElementById("editorCancelBtn");
+    const editorSaveBtn = document.getElementById("editorSaveBtn");
+    const stageHint = document.getElementById("stageHint");
+
+    const modePerspectiveBtn = document.getElementById("modePerspectiveBtn");
+    const modeRectBtn = document.getElementById("modeRectBtn");
+    const angleSlider = document.getElementById("angleSlider");
+    const angleReadout = document.getElementById("angleReadout");
+    const angleZeroBtn = document.getElementById("angleZeroBtn");
+    const rotLeft90Btn = document.getElementById("rotLeft90Btn");
+    const rotRight90Btn = document.getElementById("rotRight90Btn");
+    const gridToggle = document.getElementById("gridToggle");
+    const autoDetectBtn = document.getElementById("autoDetectBtn");
+    const previewWarpedBtn = document.getElementById("previewWarpedBtn");
+    const resetPageBtn = document.getElementById("resetPageBtn");
+    const applyAllBtn = document.getElementById("applyAllBtn");
+    const editorMsg = document.getElementById("editorMsg");
+
+    const previewOverlay = document.getElementById("previewOverlay");
+    const previewResultImg = document.getElementById("previewResultImg");
+    const previewBannerText = document.getElementById("previewBannerText");
+    const backToAdjustBtn = document.getElementById("backToAdjustBtn");
+
+    const editor = {
+      open: false,
+      index: -1,
+      srcImg: null,
+      rotCanvas: document.createElement("canvas"),
+      drawRect: { dx: 0, dy: 0, dw: 1, dh: 1 },
+      draft: {
+        rotate: 0,
+        angle: 0,
+        mode: "perspective", // "perspective" | "rect"
+        quad: DEFAULT_QUAD(),
+        crop: DEFAULT_CROP(),
+      },
+      drag: null, // { type, idx, startNx, startNy, startQuad, startCrop }
+      pointerPos: null, // { x, y, nx, ny } in canvas CSS coords
+      previewBlobUrl: null,
+      showingPreview: false,
+    };
+
+    function setEditorMsg(type, text) {
+      if (!text) {
+        editorMsg.className = "editor-msg";
+        editorMsg.textContent = "";
+        return;
+      }
+      editorMsg.className = `editor-msg show ${type}`;
+      editorMsg.textContent = text;
+    }
+
+    function hideFlattenedPreview() {
+      editor.showingPreview = false;
+      previewOverlay.classList.remove("show");
+      previewWarpedBtn.textContent = "Preview Squarish Result";
+    }
+
+    function buildRotatedOffscreenCanvas() {
+      const img = editor.srcImg;
+      if (!img) return;
+
+      const w0 = img.naturalWidth;
+      const h0 = img.naturalHeight;
+      const rot90 = ((editor.draft.rotate % 360) + 360) % 360;
+      const fine = editor.draft.angle || 0;
+
+      // Downscale very large source images to max 1600px for smooth 60fps canvas editing
+      // Normalized [0..1] coordinates stay 100% resolution-independent!
+      const maxEditDim = 1600;
+      const scaleDown = Math.min(1, maxEditDim / Math.max(w0, h0));
+      const sw = Math.max(1, Math.round(w0 * scaleDown));
+      const sh = Math.max(1, Math.round(h0 * scaleDown));
+
+      const w1 = (rot90 === 90 || rot90 === 270) ? sh : sw;
+      const h1 = (rot90 === 90 || rot90 === 270) ? sw : sh;
+
+      const rad = (fine * Math.PI) / 180;
+      const cos = Math.abs(Math.cos(rad));
+      const sin = Math.abs(Math.sin(rad));
+
+      const outW = Math.abs(fine) < 0.05 ? w1 : Math.ceil(w1 * cos + h1 * sin);
+      const outH = Math.abs(fine) < 0.05 ? h1 : Math.ceil(w1 * sin + h1 * cos);
+
+      const rc = editor.rotCanvas;
+      rc.width = outW;
+      rc.height = outH;
+      const rctx = rc.getContext("2d");
+      rctx.fillStyle = "#ffffff";
+      rctx.fillRect(0, 0, outW, outH);
+      rctx.save();
+      rctx.translate(outW / 2, outH / 2);
+      rctx.rotate(((rot90 + fine) * Math.PI) / 180);
+      rctx.drawImage(img, -sw / 2, -sh / 2, sw, sh);
+      rctx.restore();
+    }
+
+    function syncEditorControls() {
+      const d = editor.draft;
+      modePerspectiveBtn.classList.toggle("active", d.mode === "perspective");
+      modeRectBtn.classList.toggle("active", d.mode === "rect");
+
+      angleSlider.value = String(d.angle);
+      angleReadout.textContent = `${d.angle > 0 ? "+" : ""}${d.angle.toFixed(1)}°`;
+
+      stageHint.textContent = d.mode === "perspective"
+        ? "Drag the 4 corners (TL, TR, BR, BL) onto the book corners, or drag side bars • Zoom loupe activates on drag"
+        : "Drag corners or edges to crop • Use Angular Shift slider + Grid to straighten tilted book edges";
+
+      editorPrevBtn.disabled = editor.index <= 0;
+      editorNextBtn.disabled = editor.index >= state.items.length - 1;
+      editorPageBadge.textContent = `Page ${editor.index + 1} / ${state.items.length}`;
+      if (state.items[editor.index]) {
+        editorFilename.textContent = state.items[editor.index].name;
+      }
+    }
+
+    function computeDrawRect(cw, ch) {
+      const rc = editor.rotCanvas;
+      if (!rc.width || !rc.height) return { dx: 0, dy: 0, dw: cw, dh: ch };
+      const pad = 28;
+      const availW = Math.max(40, cw - pad * 2);
+      const availH = Math.max(40, ch - pad * 2);
+      const scale = Math.min(availW / rc.width, availH / rc.height);
+      const dw = rc.width * scale;
+      const dh = rc.height * scale;
+      const dx = (cw - dw) / 2;
+      const dy = (ch - dh) / 2;
+      return { dx, dy, dw, dh };
+    }
+
+    function normToCanvas(nx, ny) {
+      const r = editor.drawRect;
+      return [r.dx + nx * r.dw, r.dy + ny * r.dh];
+    }
+
+    function canvasToNorm(cx, cy) {
+      const r = editor.drawRect;
+      return [(cx - r.dx) / r.dw, (cy - r.dy) / r.dh];
+    }
+
+    function drawEditorCanvas() {
+      if (!editor.open) return;
+
+      const rect = editorStage.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const cw = Math.max(200, Math.floor(rect.width));
+      const ch = Math.max(200, Math.floor(rect.height));
+
+      if (editorCanvas.width !== Math.round(cw * dpr) || editorCanvas.height !== Math.round(ch * dpr)) {
+        editorCanvas.width = Math.round(cw * dpr);
+        editorCanvas.height = Math.round(ch * dpr);
+      }
+
+      ectx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ectx.clearRect(0, 0, cw, ch);
+
+      const rc = editor.rotCanvas;
+      if (!rc.width || !rc.height) return;
+
+      editor.drawRect = computeDrawRect(cw, ch);
+      const { dx, dy, dw, dh } = editor.drawRect;
+
+      // 1. Draw rotated image
+      ectx.drawImage(rc, dx, dy, dw, dh);
+
+      // 2. Determine active polygon corners in canvas coordinates
+      let polyNorm;
+      let valid = true;
+      if (editor.draft.mode === "perspective") {
+        polyNorm = editor.draft.quad;
+        valid = isConvexQuad(polyNorm);
+      } else {
+        const c = editor.draft.crop;
+        polyNorm = [
+          [c.x, c.y],
+          [c.x + c.w, c.y],
+          [c.x + c.w, c.y + c.h],
+          [c.x, c.y + c.h],
+        ];
+      }
+      const polyPx = polyNorm.map(([nx, ny]) => normToCanvas(nx, ny));
+
+      // 3. Dark outside mask using even-odd fill rule
+      ectx.save();
+      ectx.fillStyle = "rgba(15, 23, 42, 0.56)";
+      ectx.beginPath();
+      ectx.rect(dx, dy, dw, dh);
+      ectx.moveTo(polyPx[0][0], polyPx[0][1]);
+      for (let i = 1; i < 4; i++) ectx.lineTo(polyPx[i][0], polyPx[i][1]);
+      ectx.closePath();
+      ectx.fill("evenodd");
+      ectx.restore();
+
+      // 4. Optional alignment grid (over full image area to judge horizontal/vertical straightness)
+      if (gridToggle.checked) {
+        ectx.save();
+        ectx.strokeStyle = "rgba(255, 255, 255, 0.28)";
+        ectx.lineWidth = 1;
+        ectx.setLineDash([4, 4]);
+        const steps = 6;
+        for (let i = 1; i < steps; i++) {
+          const gx = dx + (dw * i) / steps;
+          const gy = dy + (dh * i) / steps;
+          ectx.beginPath();
+          ectx.moveTo(gx, dy);
+          ectx.lineTo(gx, dy + dh);
+          ectx.stroke();
+          ectx.beginPath();
+          ectx.moveTo(dx, gy);
+          ectx.lineTo(dx + dw, gy);
+          ectx.stroke();
+        }
+        ectx.restore();
+      }
+
+      // 5. Selection outline
+      ectx.save();
+      ectx.strokeStyle = valid ? "#38bdf8" : "#ef4444";
+      ectx.lineWidth = 2.5;
+      ectx.beginPath();
+      ectx.moveTo(polyPx[0][0], polyPx[0][1]);
+      for (let i = 1; i < 4; i++) ectx.lineTo(polyPx[i][0], polyPx[i][1]);
+      ectx.closePath();
+      ectx.stroke();
+      ectx.restore();
+
+      // 6. Edge midpoint handles
+      for (let i = 0; i < 4; i++) {
+        const p1 = polyPx[i];
+        const p2 = polyPx[(i + 1) % 4];
+        const mx = (p1[0] + p2[0]) / 2;
+        const my = (p1[1] + p2[1]) / 2;
+        const ang = Math.atan2(p2[1] - p1[1], p2[0] - p1[0]);
+
+        ectx.save();
+        ectx.translate(mx, my);
+        ectx.rotate(ang);
+        ectx.fillStyle = "#ffffff";
+        ectx.strokeStyle = valid ? "#0284c7" : "#dc2626";
+        ectx.lineWidth = 2;
+        ectx.beginPath();
+        ectx.roundRect(-12, -4, 24, 8, 4);
+        ectx.fill();
+        ectx.stroke();
+        ectx.restore();
+      }
+
+      // 7. Corner circular handles
+      const cornerLabels = ["TL", "TR", "BR", "BL"];
+      for (let i = 0; i < 4; i++) {
+        const [px, py] = polyPx[i];
+        const isActive = editor.drag && editor.drag.type === "corner" && editor.drag.idx === i;
+        const radius = isActive ? 13 : 11;
+
+        ectx.save();
+        ectx.beginPath();
+        ectx.arc(px, py, radius, 0, Math.PI * 2);
+        ectx.fillStyle = isActive ? "#2563eb" : "#ffffff";
+        ectx.fill();
+        ectx.lineWidth = 2.5;
+        ectx.strokeStyle = valid ? "#2563eb" : "#dc2626";
+        ectx.stroke();
+
+        ectx.fillStyle = isActive ? "#ffffff" : "#0f172a";
+        ectx.font = "700 9px system-ui, sans-serif";
+        ectx.textAlign = "center";
+        ectx.textBaseline = "middle";
+        ectx.fillText(cornerLabels[i], px, py + 0.5);
+        ectx.restore();
+      }
+
+      // 8. Live Magnifier Loupe when dragging a corner handle
+      if (editor.drag && editor.drag.type === "corner" && editor.pointerPos) {
+        const idx = editor.drag.idx;
+        const [nx, ny] = polyNorm[idx];
+        const srcX = nx * rc.width;
+        const srcY = ny * rc.height;
+
+        const loupeR = 66;
+        const margin = 18;
+        // Put loupe in top-left unless pointer is near top-left, then put in top-right
+        const pointerLeft = editor.pointerPos.x < cw * 0.45 && editor.pointerPos.y < ch * 0.45;
+        const lx = pointerLeft ? cw - loupeR - margin : loupeR + margin;
+        const ly = loupeR + margin;
+
+        const zoom = 2.6;
+        const sampleHalf = (loupeR / zoom) * (rc.width / dw);
+
+        ectx.save();
+        ectx.beginPath();
+        ectx.arc(lx, ly, loupeR, 0, Math.PI * 2);
+        ectx.closePath();
+        ectx.fillStyle = "#0f172a";
+        ectx.fill();
+        ectx.clip();
+
+        ectx.drawImage(
+          rc,
+          srcX - sampleHalf,
+          srcY - sampleHalf,
+          sampleHalf * 2,
+          sampleHalf * 2,
+          lx - loupeR,
+          ly - loupeR,
+          loupeR * 2,
+          loupeR * 2
+        );
+
+        // Crosshair inside loupe
+        ectx.strokeStyle = "#38bdf8";
+        ectx.lineWidth = 1.5;
+        ectx.beginPath();
+        ectx.moveTo(lx - 14, ly);
+        ectx.lineTo(lx + 14, ly);
+        ectx.moveTo(lx, ly - 14);
+        ectx.lineTo(lx, ly + 14);
+        ectx.stroke();
+        ectx.restore();
+
+        // Loupe border ring
+        ectx.save();
+        ectx.beginPath();
+        ectx.arc(lx, ly, loupeR, 0, Math.PI * 2);
+        ectx.lineWidth = 3;
+        ectx.strokeStyle = "#ffffff";
+        ectx.stroke();
+        ectx.restore();
+      }
+    }
+
+    function pointInPoly(x, y, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i][0], yi = poly[i][1];
+        const xj = poly[j][0], yj = poly[j][1];
+        const intersect = ((yi > y) !== (yj > y)) && (x < ((xj - xi) * (y - yi)) / (yj - yi + 1e-12) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    function getActivePolyPx() {
+      const pts = editor.draft.mode === "perspective"
+        ? editor.draft.quad
+        : [
+            [editor.draft.crop.x, editor.draft.crop.y],
+            [editor.draft.crop.x + editor.draft.crop.w, editor.draft.crop.y],
+            [editor.draft.crop.x + editor.draft.crop.w, editor.draft.crop.y + editor.draft.crop.h],
+            [editor.draft.crop.x, editor.draft.crop.y + editor.draft.crop.h],
+          ];
+      return pts.map(([nx, ny]) => normToCanvas(nx, ny));
+    }
+
+    function hitTestCanvas(cx, cy) {
+      const polyPx = getActivePolyPx();
+      // 1. Corners
+      for (let i = 0; i < 4; i++) {
+        if (Math.hypot(cx - polyPx[i][0], cy - polyPx[i][1]) <= 18) {
+          return { type: "corner", idx: i };
+        }
+      }
+      // 2. Edge midpoints
+      for (let i = 0; i < 4; i++) {
+        const p1 = polyPx[i];
+        const p2 = polyPx[(i + 1) % 4];
+        const mx = (p1[0] + p2[0]) / 2;
+        const my = (p1[1] + p2[1]) / 2;
+        if (Math.hypot(cx - mx, cy - my) <= 18) {
+          return { type: "edge", idx: i };
+        }
+      }
+      // 3. Inside polygon
+      if (pointInPoly(cx, cy, polyPx)) {
+        return { type: "move", idx: -1 };
+      }
+      return null;
+    }
+
+    editorCanvas.addEventListener("pointerdown", (e) => {
+      if (!editor.open || editor.showingPreview) return;
+      const rect = editorCanvas.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+      const hit = hitTestCanvas(cx, cy);
+      if (!hit) return;
+
+      const [nx, ny] = canvasToNorm(cx, cy);
+      editor.drag = {
+        type: hit.type,
+        idx: hit.idx,
+        startNx: nx,
+        startNy: ny,
+        startQuad: cloneQuad(editor.draft.quad),
+        startCrop: cloneCrop(editor.draft.crop),
+      };
+      editor.pointerPos = { x: cx, y: cy, nx, ny };
+      editorCanvas.setPointerCapture(e.pointerId);
+      setEditorMsg("", "");
+      drawEditorCanvas();
     });
+
+    editorCanvas.addEventListener("pointermove", (e) => {
+      if (!editor.open || editor.showingPreview) return;
+      const rect = editorCanvas.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+
+      if (!editor.drag) {
+        const hit = hitTestCanvas(cx, cy);
+        if (!hit) editorCanvas.style.cursor = "default";
+        else if (hit.type === "move") editorCanvas.style.cursor = "move";
+        else editorCanvas.style.cursor = "grab";
+        return;
+      }
+
+      editorCanvas.style.cursor = "grabbing";
+      const [rawNx, rawNy] = canvasToNorm(cx, cy);
+      const nx = clamp(rawNx, 0, 1);
+      const ny = clamp(rawNy, 0, 1);
+      const dx = rawNx - editor.drag.startNx;
+      const dy = rawNy - editor.drag.startNy;
+      editor.pointerPos = { x: cx, y: cy, nx, ny };
+
+      if (editor.draft.mode === "perspective") {
+        const q = cloneQuad(editor.drag.startQuad);
+        if (editor.drag.type === "corner") {
+          q[editor.drag.idx] = [nx, ny];
+        } else if (editor.drag.type === "edge") {
+          const i1 = editor.drag.idx;
+          const i2 = (i1 + 1) % 4;
+          q[i1] = [clamp(q[i1][0] + dx, 0, 1), clamp(q[i1][1] + dy, 0, 1)];
+          q[i2] = [clamp(q[i2][0] + dx, 0, 1), clamp(q[i2][1] + dy, 0, 1)];
+        } else if (editor.drag.type === "move") {
+          const xs = q.map((p) => p[0]);
+          const ys = q.map((p) => p[1]);
+          const minDx = -Math.min(...xs);
+          const maxDx = 1 - Math.max(...xs);
+          const minDy = -Math.min(...ys);
+          const maxDy = 1 - Math.max(...ys);
+          const cdx = clamp(dx, minDx, maxDx);
+          const cdy = clamp(dy, minDy, maxDy);
+          for (let i = 0; i < 4; i++) {
+            q[i] = [q[i][0] + cdx, q[i][1] + cdy];
+          }
+        }
+        editor.draft.quad = q;
+      } else {
+        // Rectangle Crop mode
+        const sc = editor.drag.startCrop;
+        let left = sc.x;
+        let top = sc.y;
+        let right = sc.x + sc.w;
+        let bottom = sc.y + sc.h;
+        const minSize = 0.05;
+
+        if (editor.drag.type === "corner") {
+          if (editor.drag.idx === 0) { left = clamp(nx, 0, right - minSize); top = clamp(ny, 0, bottom - minSize); }
+          if (editor.drag.idx === 1) { right = clamp(nx, left + minSize, 1); top = clamp(ny, 0, bottom - minSize); }
+          if (editor.drag.idx === 2) { right = clamp(nx, left + minSize, 1); bottom = clamp(ny, top + minSize, 1); }
+          if (editor.drag.idx === 3) { left = clamp(nx, 0, right - minSize); bottom = clamp(ny, top + minSize, 1); }
+        } else if (editor.drag.type === "edge") {
+          if (editor.drag.idx === 0) top = clamp(sc.y + dy, 0, bottom - minSize);
+          if (editor.drag.idx === 1) right = clamp(sc.x + sc.w + dx, left + minSize, 1);
+          if (editor.drag.idx === 2) bottom = clamp(sc.y + sc.h + dy, top + minSize, 1);
+          if (editor.drag.idx === 3) left = clamp(sc.x + dx, 0, right - minSize);
+        } else if (editor.drag.type === "move") {
+          const cdx = clamp(dx, -left, 1 - right);
+          const cdy = clamp(dy, -top, 1 - bottom);
+          left += cdx; right += cdx; top += cdy; bottom += cdy;
+        }
+        editor.draft.crop = { x: left, y: top, w: right - left, h: bottom - top };
+      }
+
+      drawEditorCanvas();
+    });
+
+    function endDrag(e) {
+      if (!editor.drag) return;
+      editor.drag = null;
+      editor.pointerPos = null;
+      try { editorCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      drawEditorCanvas();
+    }
+
+    editorCanvas.addEventListener("pointerup", endDrag);
+    editorCanvas.addEventListener("pointercancel", endDrag);
+
+    async function loadPageIntoEditor(index) {
+      if (index < 0 || index >= state.items.length) return;
+      editor.index = index;
+      const item = state.items[index];
+      hideFlattenedPreview();
+      setEditorMsg("", "");
+
+      editor.draft = {
+        rotate: item.rotate || 0,
+        angle: item.angle || 0,
+        mode: item.crop_mode === "rect" ? "rect" : "perspective",
+        quad: cloneQuad(item.quad),
+        crop: cloneCrop(item.crop),
+      };
+
+      // If item was previously saved in rect mode, also mirror quad for seamless toggling
+      if (item.crop_mode === "rect") {
+        const c = editor.draft.crop;
+        editor.draft.quad = [
+          [c.x, c.y],
+          [c.x + c.w, c.y],
+          [c.x + c.w, c.y + c.h],
+          [c.x, c.y + c.h],
+        ];
+      }
+
+      syncEditorControls();
+      try {
+        editor.srcImg = await loadImageElement(item.url);
+      } catch (_) {
+        setEditorMsg("error", "Could not decode image for preview.");
+        return;
+      }
+
+      buildRotatedOffscreenCanvas();
+      drawEditorCanvas();
+    }
+
+    async function openEditor(index) {
+      editor.open = true;
+      editorModal.classList.add("open");
+      await loadPageIntoEditor(index);
+    }
+
+    function commitDraftToItem(item) {
+      const d = editor.draft;
+      if (d.mode === "perspective" && !isFullQuad(d.quad) && !isConvexQuad(d.quad)) {
+        setEditorMsg("error", "The 4 corners are crossing each other. Please uncross them before saving.");
+        return false;
+      }
+
+      item.rotate = d.rotate;
+      item.angle = Number(d.angle.toFixed(2));
+      item.quad = cloneQuad(d.quad);
+      item.crop = cloneCrop(d.crop);
+
+      if (d.mode === "perspective" && !isFullQuad(d.quad)) {
+        item.crop_mode = "perspective";
+      } else if (d.mode === "rect" && !isFullCrop(d.crop)) {
+        item.crop_mode = "rect";
+      } else {
+        item.crop_mode = "none";
+      }
+      return true;
+    }
+
+    function closeEditor() {
+      editor.open = false;
+      editor.drag = null;
+      hideFlattenedPreview();
+      editorModal.classList.remove("open");
+      if (editor.previewBlobUrl) {
+        URL.revokeObjectURL(editor.previewBlobUrl);
+        editor.previewBlobUrl = null;
+      }
+    }
+
+    // Mode Switching
+    modePerspectiveBtn.addEventListener("click", () => {
+      if (editor.draft.mode === "perspective") return;
+      hideFlattenedPreview();
+      const c = editor.draft.crop;
+      editor.draft.quad = [
+        [c.x, c.y],
+        [c.x + c.w, c.y],
+        [c.x + c.w, c.y + c.h],
+        [c.x, c.y + c.h],
+      ];
+      editor.draft.mode = "perspective";
+      syncEditorControls();
+      drawEditorCanvas();
+    });
+
+    modeRectBtn.addEventListener("click", () => {
+      if (editor.draft.mode === "rect") return;
+      hideFlattenedPreview();
+      const xs = editor.draft.quad.map((p) => p[0]);
+      const ys = editor.draft.quad.map((p) => p[1]);
+      const left = clamp(Math.min(...xs), 0, 0.95);
+      const top = clamp(Math.min(...ys), 0, 0.95);
+      const right = clamp(Math.max(...xs), left + 0.05, 1);
+      const bottom = clamp(Math.max(...ys), top + 0.05, 1);
+      editor.draft.crop = { x: left, y: top, w: right - left, h: bottom - top };
+      editor.draft.mode = "rect";
+      syncEditorControls();
+      drawEditorCanvas();
+    });
+
+    // Angle & 90° Rotation Controls
+    function updateAngle(val) {
+      hideFlattenedPreview();
+      editor.draft.angle = clamp(Math.round(val * 10) / 10, -45, 45);
+      syncEditorControls();
+      buildRotatedOffscreenCanvas();
+      drawEditorCanvas();
+    }
+
+    angleSlider.addEventListener("input", () => updateAngle(parseFloat(angleSlider.value) || 0));
+    angleZeroBtn.addEventListener("click", () => updateAngle(0));
+    document.querySelectorAll(".angle-nudge").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const delta = parseFloat(btn.dataset.delta) || 0;
+        updateAngle((editor.draft.angle || 0) + delta);
+      });
+    });
+
+    rotLeft90Btn.addEventListener("click", () => {
+      hideFlattenedPreview();
+      editor.draft.rotate = (editor.draft.rotate + 270) % 360;
+      syncEditorControls();
+      buildRotatedOffscreenCanvas();
+      drawEditorCanvas();
+    });
+
+    rotRight90Btn.addEventListener("click", () => {
+      hideFlattenedPreview();
+      editor.draft.rotate = (editor.draft.rotate + 90) % 360;
+      syncEditorControls();
+      buildRotatedOffscreenCanvas();
+      drawEditorCanvas();
+    });
+
+    gridToggle.addEventListener("change", drawEditorCanvas);
+
+    // Client-side Auto-Detect Page Edges (border-contrast + center BFS + extreme 4 corners)
+    autoDetectBtn.addEventListener("click", () => {
+      hideFlattenedPreview();
+      const rc = editor.rotCanvas;
+      if (!rc.width || !rc.height) return;
+
+      const scale = Math.min(1, 220 / Math.max(rc.width, rc.height));
+      const w = Math.max(32, Math.round(rc.width * scale));
+      const h = Math.max(32, Math.round(rc.height * scale));
+
+      const tmp = document.createElement("canvas");
+      tmp.width = w;
+      tmp.height = h;
+      const tctx = tmp.getContext("2d", { willReadFrequently: true });
+      tctx.drawImage(rc, 0, 0, w, h);
+      const data = tctx.getImageData(0, 0, w, h).data;
+
+      // Sample outer 4% border pixels to estimate table/background color
+      const bgR = [], bgG = [], bgB = [];
+      const bw = Math.max(2, Math.round(w * 0.04));
+      const bh = Math.max(2, Math.round(h * 0.04));
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (x < bw || x >= w - bw || y < bh || y >= h - bh) {
+            const idx = (y * w + x) * 4;
+            bgR.push(data[idx]); bgG.push(data[idx + 1]); bgB.push(data[idx + 2]);
+          }
+        }
+      }
+      const median = (arr) => {
+        arr.sort((a, b) => a - b);
+        return arr[Math.floor(arr.length / 2)] || 0;
+      };
+      const br = median(bgR), bg = median(bgG), bb = median(bgB);
+
+      // Compute color distance from border background
+      const dist = new Float32Array(w * h);
+      let centerSum = 0, centerCount = 0;
+      let borderSum = 0, borderCount = 0;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = y * w + x;
+          const p = i * 4;
+          const d = Math.hypot(data[p] - br, data[p + 1] - bg, data[p + 2] - bb);
+          dist[i] = d;
+          if (x > w * 0.3 && x < w * 0.7 && y > h * 0.3 && y < h * 0.7) {
+            centerSum += d; centerCount++;
+          } else if (x < bw || x >= w - bw || y < bh || y >= h - bh) {
+            borderSum += d; borderCount++;
+          }
+        }
+      }
+
+      const centerMean = centerSum / Math.max(1, centerCount);
+      const borderMean = borderSum / Math.max(1, borderCount);
+
+      if (centerMean - borderMean < 22) {
+        setEditorMsg("warn", "Low contrast between page and background — drag the 4 corner handles manually onto the book corners.");
+        return;
+      }
+
+      const thresh = borderMean + (centerMean - borderMean) * 0.45;
+      const mask = new Uint8Array(w * h);
+      for (let i = 0; i < w * h; i++) {
+        mask[i] = dist[i] >= thresh ? 1 : 0;
+      }
+
+      // BFS from center foreground pixels to isolate the book page
+      const visited = new Uint8Array(w * h);
+      const queue = [];
+      for (let y = Math.floor(h * 0.35); y <= Math.floor(h * 0.65); y += 2) {
+        for (let x = Math.floor(w * 0.35); x <= Math.floor(w * 0.65); x += 2) {
+          const idx = y * w + x;
+          if (mask[idx] && !visited[idx]) {
+            visited[idx] = 1;
+            queue.push(idx);
+          }
+        }
+      }
+
+      let head = 0;
+      const pts = [];
+      while (head < queue.length) {
+        const cur = queue[head++];
+        const cx = cur % w;
+        const cy = (cur - cx) / w;
+        pts.push([cx, cy]);
+        const neighbors = [
+          cx > 0 ? cur - 1 : -1,
+          cx < w - 1 ? cur + 1 : -1,
+          cy > 0 ? cur - w : -1,
+          cy < h - 1 ? cur + w : -1,
+        ];
+        for (const nb of neighbors) {
+          if (nb >= 0 && mask[nb] && !visited[nb]) {
+            visited[nb] = 1;
+            queue.push(nb);
+          }
+        }
+      }
+
+      if (pts.length < w * h * 0.12) {
+        setEditorMsg("warn", "Could not clearly isolate page edges — please drag the 4 corners onto the page.");
+        return;
+      }
+
+      // Find 4 extreme corners (TL: min x+y, TR: max x-y, BR: max x+y, BL: min x-y)
+      let tl = pts[0], tr = pts[0], brP = pts[0], bl = pts[0];
+      let minSum = Infinity, maxSum = -Infinity, maxDiff = -Infinity, minDiff = Infinity;
+      for (const p of pts) {
+        const s = p[0] + p[1];
+        const d = p[0] - p[1];
+        if (s < minSum) { minSum = s; tl = p; }
+        if (s > maxSum) { maxSum = s; brP = p; }
+        if (d > maxDiff) { maxDiff = d; tr = p; }
+        if (d < minDiff) { minDiff = d; bl = p; }
+      }
+
+      const detected = [
+        [clamp(tl[0] / w, 0, 1), clamp(tl[1] / h, 0, 1)],
+        [clamp(tr[0] / w, 0, 1), clamp(tr[1] / h, 0, 1)],
+        [clamp(brP[0] / w, 0, 1), clamp(brP[1] / h, 0, 1)],
+        [clamp(bl[0] / w, 0, 1), clamp(bl[1] / h, 0, 1)],
+      ];
+
+      if (!isConvexQuad(detected)) {
+        setEditorMsg("warn", "Detected shape was irregular — please adjust the 4 corners manually.");
+        return;
+      }
+
+      editor.draft.mode = "perspective";
+      editor.draft.quad = detected;
+      syncEditorControls();
+      drawEditorCanvas();
+      setEditorMsg("success", "Detected page corners! Fine-tune any corner with the zoom loupe if needed.");
+    });
+
+    // Backend Flattened Preview Toggle
+    previewWarpedBtn.addEventListener("click", async () => {
+      if (editor.showingPreview) {
+        hideFlattenedPreview();
+        return;
+      }
+      const item = state.items[editor.index];
+      if (!item) return;
+
+      if (editor.draft.mode === "perspective" && !isFullQuad(editor.draft.quad) && !isConvexQuad(editor.draft.quad)) {
+        setEditorMsg("error", "Cannot preview while corners cross each other.");
+        return;
+      }
+
+      previewWarpedBtn.disabled = true;
+      previewWarpedBtn.textContent = "Rendering preview...";
+      setEditorMsg("", "");
+
+      try {
+        const edits = {
+          rotate: editor.draft.rotate,
+          angle: Number(editor.draft.angle.toFixed(2)),
+          crop_mode: editor.draft.mode === "perspective"
+            ? (isFullQuad(editor.draft.quad) ? "none" : "perspective")
+            : (isFullCrop(editor.draft.crop) ? "none" : "rect"),
+          quad: editor.draft.mode === "perspective" ? editor.draft.quad : null,
+          crop: editor.draft.mode === "rect" ? editor.draft.crop : null,
+        };
+
+        const fd = new FormData();
+        fd.append("file", item.file, item.name);
+        fd.append("edits", JSON.stringify(edits));
+        fd.append("max_dim", "1200");
+
+        const res = await fetch("/api/preview", { method: "POST", body: fd });
+        if (!res.ok) {
+          let err = `Preview error (${res.status})`;
+          try { const j = await res.json(); if (j.detail) err = j.detail; } catch (_) {}
+          throw new Error(err);
+        }
+
+        const blob = await res.blob();
+        if (editor.previewBlobUrl) URL.revokeObjectURL(editor.previewBlobUrl);
+        editor.previewBlobUrl = URL.createObjectURL(blob);
+        previewResultImg.src = editor.previewBlobUrl;
+
+        const pw = res.headers.get("X-Preview-Width") || "";
+        const ph = res.headers.get("X-Preview-Height") || "";
+        previewBannerText.textContent = pw && ph
+          ? `Flattened squarish result (${pw}×${ph} preview)`
+          : "Flattened squarish result";
+
+        editor.showingPreview = true;
+        previewOverlay.classList.add("show");
+        previewWarpedBtn.textContent = "Back to Adjust Handles";
+      } catch (err) {
+        setEditorMsg("error", err.message || "Could not render preview.");
+        previewWarpedBtn.textContent = "Preview Squarish Result";
+      } finally {
+        previewWarpedBtn.disabled = false;
+      }
+    });
+
+    backToAdjustBtn.addEventListener("click", hideFlattenedPreview);
+
+    resetPageBtn.addEventListener("click", () => {
+      hideFlattenedPreview();
+      editor.draft.rotate = 0;
+      editor.draft.angle = 0;
+      editor.draft.quad = DEFAULT_QUAD();
+      editor.draft.crop = DEFAULT_CROP();
+      syncEditorControls();
+      buildRotatedOffscreenCanvas();
+      drawEditorCanvas();
+      setEditorMsg("info", "Reset this page back to full original image.");
+    });
+
+    applyAllBtn.addEventListener("click", async () => {
+      const current = state.items[editor.index];
+      if (!current) return;
+      if (!commitDraftToItem(current)) return;
+
+      for (const item of state.items) {
+        item.angle = current.angle;
+        item.crop_mode = current.crop_mode;
+        item.quad = cloneQuad(current.quad);
+        item.crop = cloneCrop(current.crop);
+      }
+
+      setEditorMsg("success", `Applied alignment & crop to all ${state.items.length} page(s). Updating thumbnails...`);
+      render();
+      // Refresh thumbnails cleanly in background
+      for (const item of state.items) {
+        refreshItemThumbnail(item);
+      }
+    });
+
+    editorPrevBtn.addEventListener("click", async () => {
+      const item = state.items[editor.index];
+      if (item) {
+        if (!commitDraftToItem(item)) return;
+        refreshItemThumbnail(item);
+      }
+      await loadPageIntoEditor(editor.index - 1);
+    });
+
+    editorNextBtn.addEventListener("click", async () => {
+      const item = state.items[editor.index];
+      if (item) {
+        if (!commitDraftToItem(item)) return;
+        refreshItemThumbnail(item);
+      }
+      await loadPageIntoEditor(editor.index + 1);
+    });
+
+    editorSaveBtn.addEventListener("click", () => {
+      const item = state.items[editor.index];
+      if (item) {
+        if (!commitDraftToItem(item)) return;
+        refreshItemThumbnail(item);
+      }
+      closeEditor();
+      render();
+    });
+
+    editorCancelBtn.addEventListener("click", closeEditor);
+    editorCloseX.addEventListener("click", closeEditor);
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closePreview();
+      if (e.key === "Escape" && editor.open) closeEditor();
+    });
+    window.addEventListener("resize", () => {
+      if (editor.open) drawEditorCanvas();
     });
 
-    // Convert to PDF
+    // =========================================================================
+    // CONVERT TO PDF
+    // =========================================================================
     convertBtn.addEventListener("click", async () => {
       if (!state.items.length || state.converting) return;
 
       state.converting = true;
       render();
       convertBtn.innerHTML = `<span class="spinner"></span> Building PDF...`;
-      setStatus("info", `Converting ${state.items.length} image(s) into PDF...`);
+      setStatus("info", `Processing and aligning ${state.items.length} image(s) into PDF...`);
 
       try {
         const formData = new FormData();
@@ -990,7 +2417,7 @@
 
         for (const item of state.items) {
           formData.append("files", item.file, item.name);
-          metadata.push({ rotate: item.rotate });
+          metadata.push(itemEditPayload(item));
         }
 
         formData.append("metadata", JSON.stringify(metadata));
@@ -1000,11 +2427,7 @@
         formData.append("quality", qualitySelect.value);
         formData.append("filename", filenameInput.value.trim() || "images_combined.pdf");
 
-        const res = await fetch("/api/convert", {
-          method: "POST",
-          body: formData,
-        });
-
+        const res = await fetch("/api/convert", { method: "POST", body: formData });
         if (!res.ok) {
           let errMsg = `Server error (${res.status})`;
           try {
